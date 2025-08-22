@@ -38,7 +38,6 @@ export function useProductsAxios() {
     }
   };
 
-  // get all products
   const fetchProducts = async () => {
     try {
       const data = await request<ApiResponse>(axios.get(`${API_URL}/products`));
@@ -50,12 +49,10 @@ export function useProductsAxios() {
     }
   };
 
-  // get single product
   const getProduct = async (id: number) => {
     return await request<Product>(axios.get(`${API_URL}/products/${id}`));
   };
 
-  //get all categories
   const fetchCategories = async () => {
     try {
       const data = await request<Category[]>(
@@ -75,7 +72,6 @@ export function useProductsAxios() {
     );
   };
 
-  // get products by category
   const getProductsByCategory = async (category: string) => {
     try {
       const data = await request<ApiResponse>(
@@ -89,7 +85,6 @@ export function useProductsAxios() {
     }
   };
 
-  // update product
   const updateProduct = async (id: number, updatedData: Partial<Product>) => {
     try {
       const data = await request<Product>(
@@ -113,7 +108,6 @@ export function useProductsAxios() {
     }
   };
 
-  // delete product
   const deleteProduct = async (id: number) => {
     try {
       await request(axios.delete(`${API_URL}/products/${id}`));
@@ -125,7 +119,6 @@ export function useProductsAxios() {
     }
   };
 
-  // search products
   const searchProducts = async (query: string) => {
     try {
       const data = await request<ApiResponse>(
@@ -138,8 +131,6 @@ export function useProductsAxios() {
       throw error;
     }
   };
-
-  // creating product
 
   const createProduct = async (newProduct: Omit<Product, "id">) => {
     try {

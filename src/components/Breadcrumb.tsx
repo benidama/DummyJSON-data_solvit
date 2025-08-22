@@ -13,7 +13,6 @@ interface BreadcrumbProps {
 const Breadcrumb = ({
   items = [],
 }: BreadcrumbProps): React.JSX.Element | null => {
-  // Use React.JSX.Element instead of JSX.Element
   const location = useLocation();
 
   const generateBreadcrumbs = (): BreadcrumbItem[] => {

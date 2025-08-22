@@ -30,7 +30,6 @@ const CategoryProductsPage: React.FC = () => {
   const [skip, setSkip] = useState<number>(0);
   const limit = 20;
 
-  // ✅ Flexible updateState
   type StateUpdater =
     | Partial<CategoryProductsState>
     | ((prev: CategoryProductsState) => Partial<CategoryProductsState>);
@@ -42,7 +41,6 @@ const CategoryProductsPage: React.FC = () => {
     }));
   };
 
-  // Fetch products by category + search
   const fetchCategoryProducts = useCallback(
     async (
       categorySlug: string,
@@ -98,7 +96,6 @@ const CategoryProductsPage: React.FC = () => {
     [limit]
   );
 
-  // Trigger fetch when category slug changes
   useEffect(() => {
     if (slug) {
       setSkip(0);
@@ -106,7 +103,6 @@ const CategoryProductsPage: React.FC = () => {
     }
   }, [slug, fetchCategoryProducts]);
 
-  // Handle search form
   const handleSearch = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     if (!slug) return;
@@ -114,7 +110,6 @@ const CategoryProductsPage: React.FC = () => {
     fetchCategoryProducts(slug, searchQuery, 0, true);
   };
 
-  // Load more products
   const handleLoadMore = (): void => {
     if (!slug) return;
     fetchCategoryProducts(slug, searchQuery, skip, false);
@@ -125,7 +120,6 @@ const CategoryProductsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Breadcrumb */}
         <nav className="mb-8">
           <ol className="flex items-center space-x-2 text-sm text-gray-500">
             <li>
@@ -172,7 +166,6 @@ const CategoryProductsPage: React.FC = () => {
           </ol>
         </nav>
 
-        {/* Category Title + Search */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-4">
             {categoryName} Products
@@ -195,28 +188,24 @@ const CategoryProductsPage: React.FC = () => {
           </form>
         </div>
 
-        {/* Error */}
         {state.error && (
           <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-md">
             <p className="text-red-800">{state.error}</p>
           </div>
         )}
 
-        {/* Loading */}
         {state.loading && state.products.length === 0 ? (
           <div className="flex items-center justify-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
           </div>
         ) : (
           <>
-            {/* Product Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
               {state.products.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
 
-            {/* No Products Message */}
             {state.products.length === 0 && !state.loading && (
               <div className="text-center py-12">
                 <p className="text-gray-500 text-lg">

@@ -5,7 +5,6 @@ const Footer = (): React.JSX.Element => {
     <footer className="bg-gray-100 border-t border-gray-300 mt-auto w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-gray-700">
-          {/* About & Contact */}
           <div>
             <h3 className="text-lg font-semibold mb-2">About</h3>
             <p className="text-sm mb-4">
@@ -14,68 +13,65 @@ const Footer = (): React.JSX.Element => {
             </p>
             <p className="text-sm">
               Email:{" "}
-              <a href="mailto:contact@example.com" className="text-blue-600">
-                contact@example.com
+              <a href="mailto:contact@Support.com" className="text-blue-600">
+                contact@Support.com
               </a>
             </p>
-            <p className="text-sm">Phone: +1 (555) 123-4567</p>
+            <p className="text-sm">Phone: +250781984294</p>
           </div>
 
-          {/* Site Links */}
           <div>
             <h3 className="text-lg font-semibold mb-2">Explore</h3>
             <ul className="text-sm space-y-1">
               <li>
-                <a href="/about" className="hover:underline">
+                <a href="#" className="hover:underline">
                   About Us
                 </a>
               </li>
               <li>
-                <a href="/services" className="hover:underline">
+                <a href="#" className="hover:underline">
                   Services
                 </a>
               </li>
               <li>
-                <a href="/blog" className="hover:underline">
+                <a href="#" className="hover:underline">
                   Blog
                 </a>
               </li>
               <li>
-                <a href="/careers" className="hover:underline">
+                <a href="#" className="hover:underline">
                   Careers
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Resources & Support */}
           <div>
             <h3 className="text-lg font-semibold mb-2">Support</h3>
             <ul className="text-sm space-y-1">
               <li>
-                <a href="/faq" className="hover:underline">
+                <a href="#" className="hover:underline">
                   FAQ
                 </a>
               </li>
               <li>
-                <a href="/contact" className="hover:underline">
+                <a href="#" className="hover:underline">
                   Contact Us
                 </a>
               </li>
               <li>
-                <a href="/terms" className="hover:underline">
+                <a href="#" className="hover:underline">
                   Terms of Use
                 </a>
               </li>
               <li>
-                <a href="/privacy" className="hover:underline">
+                <a href="#" className="hover:underline">
                   Privacy Policy
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Newsletter & Social */}
           <div>
             <h3 className="text-lg font-semibold mb-2">Stay Updated</h3>
             <form className="flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-2">

@@ -1,4 +1,3 @@
-// src/pages/CartPage.tsx
 import { useEffect, useState } from "react";
 import { useCart } from "../context/CartContext";
 import { getCartById, updateCart, deleteCart } from "../utils/CartActions";

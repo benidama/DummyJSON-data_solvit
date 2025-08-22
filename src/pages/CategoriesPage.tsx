@@ -6,7 +6,6 @@ const CategoriesPage = (): React.JSX.Element => {
   const { categories, loading, error } = useCategories();
   const { products } = useProducts();
 
-  // Count products per category
   const getCategoryProductCount = (categorySlug: string): number => {
     return products.filter(
       (product) => product.category.toLowerCase() === categorySlug.toLowerCase()
@@ -49,9 +48,9 @@ const CategoriesPage = (): React.JSX.Element => {
               <h3 className="text-lg font-semibold text-gray-900 mb-2 capitalize">
                 {category.name || category.slug.replace(/-/g, " ")}
               </h3>
-              <p className="text-gray-600 text-sm mb-4">
+              {/* <p className="text-gray-600 text-sm mb-4">
                 {getCategoryProductCount(category.slug)} products
-              </p>
+              </p> */}
               <a
                 href={`/categories/${category.slug}`}
                 className="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium"

@@ -1,4 +1,3 @@
-// src/components/ProductCard.tsx
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import type { Product } from "../types";
@@ -49,7 +48,7 @@ export const ProductCard = ({
   return (
     <>
       <div className="bg-white rounded-lg shadow-md overflow-hidden h-full flex flex-col hover:shadow-lg transition-shadow">
-        <div className="h-48 overflow-hidden">
+        <div className="h-48 overflow-hidden pt-3 pb-5">
           <img
             src={product.thumbnail || "/placeholder.svg"}
             alt={product.title}
