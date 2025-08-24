@@ -8,7 +8,7 @@ import NotFoundPage from "../pages/NotFoundPage";
 import LoginPage from "../pages/LoginPage";
 import AddProductPage from "../pages/AddProductPage";
 import { DeleteProductPage } from "../pages/DeleteProductPage";
-import { EditProductPage } from "../pages/EditProductPage";
+import EditProductPage from "../pages/EditProductPage";
 import { AuthProvider } from "../context/AuthProvider";
 import PrivateRoute from "../components/PrivateRoute";
 import CartPage from "../pages/CartPage";

@@ -7,6 +7,9 @@ import type { Product } from "../types";
 export interface UpdateProductData {
   title?: string;
 }
+export interface ErrorWithMessage {
+  message: string;
+}
 
 export interface DeleteProductResult {
   isDeleted: boolean;
@@ -23,6 +26,7 @@ interface UseProductReturn extends UseProductState {
   fetchProduct: (id: number) => Promise<Product>;
   updateProduct: (
     id: number,
+
     productData: UpdateProductData
   ) => Promise<Product>;
   deleteProduct: (id: number) => Promise<{ id: number; isDeleted: boolean }>;

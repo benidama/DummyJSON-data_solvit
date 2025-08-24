@@ -6,7 +6,14 @@ const AddToCartButton = ({ productId }: { productId: number }) => {
     console.log("Added to cart:", newCart);
   };
 
-  return <button onClick={handleAddToCart}>Add to Cart</button>;
+  return (
+    <button
+      onClick={handleAddToCart}
+      className="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition"
+    >
+      Add to Cart
+    </button>
+  );
 };
 
 export default AddToCartButton;

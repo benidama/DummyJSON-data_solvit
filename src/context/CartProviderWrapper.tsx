@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from "react";
-import { CartContext, type Cart } from "./CartContext";
+
+import  { useState, type ReactNode } from 'react';
+import { CartContext,type Cart } from './CartContext';
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cart, setCart] = useState<Cart | null>(null);

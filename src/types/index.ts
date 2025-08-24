@@ -1,4 +1,4 @@
-// Global type definitions for the application
+import type { Actions } from "./Action";
 
 export interface Product {
   id: number;
@@ -78,9 +78,8 @@ export interface UpdateProductData {
   category?: string;
   thumbnail?: string;
   images?: string[];
+  dispach?: string;
 }
-
-// // types/index.ts
 
 export interface Product {
   name: string;
@@ -96,10 +95,8 @@ export interface UseProductsReturn {
   error: string | null;
   totalPages: number;
   currentPage: number;
-  // setCurrentPage: React.Dispatch<React.SetStateAction<number>>;
-  // fetchProducts: (page: number) => Promise<void>;
+ 
 }
-// types / index.ts;
 
 export interface Product {
   id: number;
@@ -126,22 +123,11 @@ export interface UseProductsReturn {
   products: Product[];
   loading: boolean;
   error: string | null;
+  dispatch: React.Dispatch<Actions>;
   totalPages: number;
   currentPage: number;
   setCurrentPage: (page: number) => void;
-  fetchProducts: (page: number, searchQuery?: string) => Promise<void>; // Accept optional query
-  hasMore: boolean; // Add this
+  fetchProducts: (page: number, searchQuery?: string) => Promise<void>; 
+  hasMore: boolean; 
 }
 
-// Define a product or cart item type
-interface CartItem {
-  id: number;
-  quantity: number;
-  // add other relevant fields...
-}
-
-// Update context type
-interface CartContextType {
-  cart: CartItem[]; // use appropriate type here
-  setCart: React.Dispatch<React.SetStateAction<CartItem[]>>;
-}

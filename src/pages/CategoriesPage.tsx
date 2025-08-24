@@ -1,16 +1,16 @@
 import type React from "react";
 import { useCategories } from "../hooks/useCategories";
-import { useProducts } from "../hooks/useProducts";
+// import { useProducts } from "../hooks/useProducts";
 
 const CategoriesPage = (): React.JSX.Element => {
   const { categories, loading, error } = useCategories();
-  const { products } = useProducts();
+  // const { products } = useProducts();
 
-  const getCategoryProductCount = (categorySlug: string): number => {
-    return products.filter(
-      (product) => product.category.toLowerCase() === categorySlug.toLowerCase()
-    ).length;
-  };
+  // const getCategoryProductCount = (categorySlug: string): number => {
+  //   return products.filter(
+  //     (product) => product.category.toLowerCase() === categorySlug.toLowerCase()
+  //   ).length;
+  // };
 
   if (loading) {
     return (

@@ -1,5 +1,5 @@
 // src/utils/CartActions.ts
-const API_URL = "https://dummyjson.com/carts";
+const API_URL = 'https://dummyjson.com/carts';
 
 export const getAllCarts = async () => {
   const response = await fetch(API_URL);
@@ -21,8 +21,8 @@ export const addCart = async (
   products: { id: number; quantity: number }[]
 ) => {
   const response = await fetch(`${API_URL}/add`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ userId, products }),
   });
   return response.json();
@@ -33,17 +33,23 @@ export const updateCart = async (
   products: { id: number; quantity: number }[],
   merge: boolean = false
 ) => {
-  const response = await fetch(`${API_URL}/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ merge, products }),
-  });
-  return response.json();
+  if (id <= 30) {
+    // Simulate a real API call for existing carts
+    const response = await fetch(`${API_URL}/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ merge, products }),
+    });
+    return response.json();
+  }
+  // For non-persisted carts, just simulate locally
+  return { id, products }; // Basic representation you can tailor
 };
+
 
 export const deleteCart = async (id: number) => {
   const response = await fetch(`${API_URL}/${id}`, {
-    method: "DELETE",
+    method: 'DELETE',
   });
   return response.json();
 };
